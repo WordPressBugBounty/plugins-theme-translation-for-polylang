@@ -7,7 +7,7 @@ class Polylang_TT_exporter
     protected $translationModule;
 
     /**
-     * Polylang_TT_theme constructor.
+     * Polylang_TT_exporter constructor.
      * @param Polylang_Theme_Translation $translationModule
      */
     public function __construct(Polylang_Theme_Translation $translationModule)
@@ -23,8 +23,8 @@ class Polylang_TT_exporter
             $pluginsStrings = $this->translationModule->run_plugin_scanner();
 
             $header = [
-                __("String", 'polylang-tt'),
-                __("Source (plugin or theme)", 'polylang-tt'),
+                __("String", 'theme-translation-for-polylang'),
+                __("Source (plugin or theme)", 'theme-translation-for-polylang'),
             ];
 
             $languages = PLL()->model->get_languages_list();
@@ -33,19 +33,23 @@ class Polylang_TT_exporter
                 $header[] = sprintf("%s (%s)", $language->name, $language->locale);
             }
 
-            $csvData = $this->export_data($themesStrings, $languages);
-            $csvData = array_merge($csvData, $this->export_data($pluginsStrings, $languages));
+            // Translations are stored per string, so every string is exported once (first source wins).
+            $exported = [];
+            $csvData = $this->export_data($themesStrings, $languages, $exported);
+            $csvData = array_merge($csvData, $this->export_data($pluginsStrings, $languages, $exported));
 
             $filename = "polylang-translations.csv";
             $fp = fopen('php://output', 'w');
 
+            nocache_headers();
             header('Content-Type: text/csv; charset=utf-8');
             header('Content-Disposition: attachment; filename=' . $filename);
-            fputcsv($fp, $header);
+            fputcsv($fp, $header, ',', '"', '');
 
             foreach ($csvData as $item) {
-                fputcsv($fp, $item);
+                fputcsv($fp, $item, ',', '"', '');
             }
+            fclose($fp);
             exit;
         }
     }
@@ -53,22 +57,28 @@ class Polylang_TT_exporter
     /**
      * @param array $modulesStrings
      * @param array $languages
+     * @param array $exported Strings already exported (string => true), updated by reference.
      * @return array
      */
-    protected function export_data(array $modulesStrings, array $languages)
+    protected function export_data(array $modulesStrings, array $languages, array &$exported = [])
     {
         $csvData = [];
-        $counter = 0;
         foreach ($modulesStrings as $name => $strings) {
             foreach ($strings as $string) {
-                $csvData[$counter] = [
+                $string = (string) $string;
+                if ($string === '' || isset($exported[$string])) {
+                    continue;
+                }
+                $exported[$string] = true;
+
+                $row = [
                     $string,
                     $name,
                 ];
                 foreach ($languages as $language) {
-                    $csvData[$counter][] = pll_translate_string($string, $language->slug);
+                    $row[] = pll_translate_string($string, $language->slug);
                 }
-                $counter++;
+                $csvData[] = $row;
             }
         }
         return $csvData;

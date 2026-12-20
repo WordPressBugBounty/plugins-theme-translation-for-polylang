@@ -1,0 +1,226 @@
+# Copyright (C) 2026 Marcin Kazmierski
+# This file is distributed under the GPL2.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-20T13:00:20+00:00\n"
+"Project-Id-Version: Theme and plugin translation for Polylang (TTfP) 3.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/theme-translation-for-polylang\n"
+"X-Domain: theme-translation-for-polylang\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: polylang-theme-translation.php:9
+msgid "Theme and plugin translation for Polylang (TTfP)"
+msgstr ""
+
+#. Description of the plugin
+#: polylang-theme-translation.php:10
+msgid "Polylang - theme and plugin translation for WordPress"
+msgstr ""
+
+#. Author of the plugin
+#: polylang-theme-translation.php:14
+msgid "Marcin Kazmierski"
+msgstr ""
+
+#: polylang-tt-access.php:64
+msgid "Please, download and activate"
+msgstr ""
+
+#: Polylang_TT_exporter.php:26
+msgid "String"
+msgstr ""
+
+#: Polylang_TT_exporter.php:27
+msgid "Source (plugin or theme)"
+msgstr ""
+
+#: theme-translation-for-polylang.php:313
+#: theme-translation-for-polylang.php:482
+msgid "TTfP Settings"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:7
+msgid "The file header is invalid. Use a comma separated CSV file exported by TTfP (a spreadsheet may have saved it with \";\" as a separator)."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:8
+msgid "No language from the file header matches the languages configured in Polylang."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:9
+msgid "The file could not be read."
+msgstr ""
+
+#. translators: 1: number of imported translations, 2: number of skipped cells, 3: number of invalid rows
+#: theme/admin-import-export-page.tpl.php:20
+#, php-format
+msgid "Translations updated. Imported: %1$d. Skipped (empty or not translated): %2$d. Invalid rows: %3$d."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:35
+msgid "Translations import error."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:48
+msgid "Settings saved."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:57
+msgid "Cache cleared. Themes and plugins will be scanned again on the next visit of the Translations page."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:64
+msgid "Powered by Theme and plugin translation for Polylang (TTfP)"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:66
+msgid "Settings"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:70
+msgid "Select area to be scanned in strings translations tab"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:81
+msgid "Force translate admin dashboard:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:86
+msgid "None"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:92
+msgid "Translate admin dashboard to default polylang language"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:99
+msgid "Translate admin dashboard by language selector from the list: 'Show all languages' (slug)"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:105
+msgid "Translate admin dashboard by user preferences (user profile settings)"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:108
+msgid "Only the strings of the selected themes, plugins and domains are translated. The language filter of the content lists is not changed."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:112
+msgid "WordPress core and admin domains:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:122
+msgid "Scanning WordPress core adds tens of thousands of strings to the Translations table. Select it only if you need it."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:125
+msgid "Themes:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:134
+msgid "Theme Name:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:136
+#: theme/admin-import-export-page.tpl.php:153
+msgid "Text Domain:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:142
+msgid "Plugins:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:151
+msgid "Plugin Name:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:160
+msgid "Save"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:167
+msgid "Scan results are cached for one day or until a theme or plugin is updated."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:174
+msgid "Clear cache"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:182
+msgid "How does it work?"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:186
+msgid "\"Theme and plugin translation for Polylang (TTfP)\" automatically searches all files of WordPress themes and plugins."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:187
+msgid "It chooses from this file only those files with extensions:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:195
+msgid "Plugin in searched skins or plugins chooses texts from Polylang functions, such as:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:204
+msgid "This functions are defined by Polylang plugin for printing"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:206
+msgid "Thanks \"Theme and plugin translation for Polylang\" you can find these strings to translate and add to Polylang register on very simple way."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:208
+msgid "Then you can translate these texts from the admin dashboard."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:210
+msgid "The scan result can be seen on the tab with translations:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:212
+msgid "`Settings -> Languages -> String translation`"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:214
+msgid "or"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:215
+msgid "`Languages -> String translation`"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:221
+msgid "Export all texts for translate as CSV file"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:229
+msgid "Export data"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:238
+msgid "Export/import polylang translations"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:242
+msgid "Import all translated texts"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:245
+msgid "Use a comma separated CSV file. Empty cells and cells equal to the original text are skipped."
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:252
+msgid "Select CSV file:"
+msgstr ""
+
+#: theme/admin-import-export-page.tpl.php:257
+msgid "Run importer"
+msgstr ""

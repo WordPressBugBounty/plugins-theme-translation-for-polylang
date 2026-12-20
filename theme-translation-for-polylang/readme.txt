@@ -1,10 +1,10 @@
 === Theme and plugin translation for Polylang (TTfP) ===
 Contributors: marcinkazmierski
 Tags: polylang, translate, translation, languages, multilanguage
-Requires at least: 5.7
-Tested up to: 6.6
-Requires PHP: 7.0
-Stable tag: 3.4.9
+Requires at least: 6.2
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 3.5.0
 License: GPL2
 
 Theme and plugin translation using Polylang for WordPress.
@@ -23,7 +23,7 @@ In admin dashboard:
 
 `Languages -> TTfP Settings`
 
-= How it is work? =
+= How does it work? =
 
 "Theme and plugin translation for Polylang" automatically searches all files of WordPress themes and plugins. It chooses from this file only those files with extensions:
 
@@ -124,7 +124,7 @@ function custom_ttfp_translation_access(bool $hasAccess):bool
 
 == Installation ==
 This plugin requires to be installed and activated the Polylang plugin,
-This plugin requires PHP 7.0
+This plugin requires PHP 7.4
 
 1. Upload the "Theme and plugin translation for Polylang" folder to the `/wp-content/plugins/` directory on your web server.
 2. Activate the plugin through the Plugins menu in WordPress.
@@ -135,7 +135,7 @@ This plugin requires PHP 7.0
 `<?php
  pll_e('My string'); // similar to _e();
  // or:
- $var = pll_('My string'); // similar to __();
+ $var = pll__('My string'); // similar to __();
  // or:
   _e('My string', 'my_theme');
  // or:
@@ -193,6 +193,25 @@ Then you can use in twig templates polylang functions like this (in templates/ho
 3. Settings - Select area to be scanned in Strings translations polylang tab.
 
 == Changelog ==
+= 3.5.0 - 2026/12/20 =
+
+* Security: nonce verification for saving settings, CSV import and CSV export (CSRF).
+* Security: imported translations are sanitized like on the Polylang "Translations" screen (`pll_sanitize_string_translation`, `wp_kses_post` for users without `unfiltered_html`).
+* Security: escaped output on the settings page, stricter validation of the uploaded file and of the form data.
+* Import: empty cells and cells equal to the original string are skipped (they no longer bloat the Polylang strings database).
+* Import: rows with a wrong number of columns are rejected, language columns are matched by the locale from the header. Summary of imported / skipped / invalid items.
+* Export: every string is exported once (no duplicates).
+* PHP 8.4: explicit `$escape` parameter for `fgetcsv()` / `fputcsv()`.
+* Compatibility with Polylang: helper functions renamed from `pll_*` to `ttfp_*` (the `pll_` prefix belongs to Polylang). Old names are deprecated and will be removed in a future release.
+* Compatibility with Polylang: `plugin_locale` is changed only for the selected themes, plugins and domains.
+* Compatibility with Polylang: the CF7 REST language (`_wpcf7_locale`) is passed to Polylang as the `lang` parameter, only for Contact Form 7 routes.
+* "Force translate admin dashboard" translates only the selected strings and no longer changes the Polylang content language filter (lists of posts, language of new content).
+* The admin dashboard is not translated by TTfP when "Force translate admin dashboard" is set to "None".
+* Performance: scan results are cached for one day (key includes the theme / plugin version), new "Clear cache" button. WordPress core ("default" domain) is no longer selected by default for new installations.
+* Multisite: settings are cached per site.
+* Text domain changed to `theme-translation-for-polylang` (translations from translate.wordpress.org).
+* Requires WordPress 6.2 and PHP 7.4. Tested up to WordPress 7.2 and Polylang 3.9.
+
 = 3.4.9 - 2025/03/15 =
 
 * Updated pll_get_plugin_info function - function loads wrong textdomain.
@@ -458,3 +477,7 @@ Then you can use in twig templates polylang functions like this (in templates/ho
 = 1.1 - 2016/02/03 =
 
 * Fixed readme.txt
+
+== Upgrade Notice ==
+= 3.5.0 =
+Security release (CSRF, sanitization of imported translations). Requires PHP 7.4. The plugin text domain changed to "theme-translation-for-polylang".

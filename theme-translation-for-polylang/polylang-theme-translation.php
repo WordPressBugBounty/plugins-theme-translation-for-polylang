@@ -2,16 +2,17 @@
 /**
  * Theme and plugin translation for Polylang (TTfP)
  *
- * @author            WP SYNTEX
+ * @author            Marcin Kazmierski
  * @license           GPL2
  *
  * @wordpress-plugin
  * Plugin Name:			Theme and plugin translation for Polylang (TTfP)
  * Description:			Polylang - theme and plugin translation for WordPress
- * Version:				3.4.9
- * Requires PHP:		7.0
+ * Version:				3.5.0
+ * Requires at least:	6.2
+ * Requires PHP:		7.4
  * Author:				Marcin Kazmierski
- * Text Domain:			polylang-tt
+ * Text Domain:			theme-translation-for-polylang
  * Domain Path:			/languages
  * License:				GPL2
  */

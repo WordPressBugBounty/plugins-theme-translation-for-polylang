@@ -35,37 +35,35 @@ class Polylang_TT_access
      * Check plugin access.
      * @return bool - if plugin have access to work.
      */
-    public function chceck_plugin_access()
+    public function check_plugin_access()
     {
-        if (!version_compare(phpversion(), '5', '>=')) {
-            add_action('admin_notices', array($this, 'error_php_version'));
-            return false;
-        } else if (!defined('POLYLANG_VERSION')) {
+        if (!defined('POLYLANG_VERSION')) {
             add_action('admin_notices', array($this, 'error_polylang_disable'));
             return false;
-        } else {
-            return true;
         }
+        return true;
     }
 
     /**
-     * Display PHP version error.
+     * @deprecated 3.5.0 Use check_plugin_access().
+     * @return bool
      */
-    public function error_php_version()
+    public function chceck_plugin_access()
     {
-        $class = "error";
-        $message = 'The minimum supported PHP version is 5.0 (Current is: ' . phpversion() . ').';
-        print "<div class=\"$class\"> <p>$this->plugin_name: $message</p></div>";
+        return $this->check_plugin_access();
     }
 
     /**
-     * Display PHP version error.
+     * Display Polylang missing error.
      */
     public function error_polylang_disable()
     {
-        $class = "error";
-        $message = 'Please, download and activate <a href="https://wordpress.org/plugins/polylang/">Polylang</a> plugin.';
-        print "<div class=\"$class\"> <p>$this->plugin_name: $message</p></div>";
+        printf(
+            '<div class="error"><p>%s: %s <a href="%s">Polylang</a>.</p></div>',
+            esc_html($this->plugin_name),
+            esc_html__('Please, download and activate', 'theme-translation-for-polylang'),
+            esc_url('https://wordpress.org/plugins/polylang/')
+        );
     }
 
     /**
@@ -76,6 +74,7 @@ class Polylang_TT_access
     {
         global $pagenow;
 
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- only detects the current admin screen.
         if (is_admin() && isset($_GET['page']) && !empty($pagenow)) {
             if ($pagenow === 'options-general.php' && $_GET['page'] === 'mlang' && isset($_GET['tab']) && $_GET['tab'] === 'strings') {
                 // wp-admin/options-general.php?page=mlang&tab=strings
@@ -85,6 +84,7 @@ class Polylang_TT_access
                 return true;
             }
         }
+        // phpcs:enable
         return false;
     }
 }

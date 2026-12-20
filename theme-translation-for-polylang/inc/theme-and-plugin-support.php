@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') or die('No script kiddies please!');
+
 include_once(ABSPATH . 'wp-admin/includes/plugin.php');
 
 /**
@@ -6,7 +8,7 @@ include_once(ABSPATH . 'wp-admin/includes/plugin.php');
  *
  * @return array
  */
-function pll_get_plugins() {
+function ttfp_get_plugins() {
 	$pluginsNames = [];
 	$plugins = wp_get_active_and_valid_plugins();
 	if (is_multisite()) {
@@ -16,7 +18,7 @@ function pll_get_plugins() {
 	foreach ($plugins as $plugin) {
 		$pluginDir = dirname($plugin);
 		$pluginName = pathinfo($plugin, PATHINFO_FILENAME);
-		if (!in_array($pluginName, Polylang_Theme_Translation::EXCLUDE_PLUGINS) && $pluginDir !== WP_PLUGIN_DIR) {
+		if (!in_array($pluginName, Polylang_Theme_Translation::EXCLUDE_PLUGINS, TRUE) && $pluginDir !== WP_PLUGIN_DIR) {
 			$pluginsNames[] = $pluginName;
 		}
 	}
@@ -29,22 +31,14 @@ function pll_get_plugins() {
  *
  * @return array
  */
-function pll_get_themes() {
-	$themesNames = [];
-	$themes = wp_get_themes();
-
-	/**
-	 * @var string $name
-	 * @var \WP_Theme $theme
-	 */
-	foreach ($themes as $name => $theme) {
-		$themesNames[] = $name;
-	}
-
-	return $themesNames;
+function ttfp_get_themes() {
+	return array_map('strval', array_keys(wp_get_themes()));
 }
 
-function pll_get_domains() {
+/**
+ * @return array
+ */
+function ttfp_get_domains() {
 	$domains = ["default"];
 	$domainsFiltered = apply_filters('ttfp_domains', $domains);
 	if (is_array($domainsFiltered)) {
@@ -53,7 +47,7 @@ function pll_get_domains() {
 	return $domains;
 }
 
-function pll_get_theme_textdomain($name) {
+function ttfp_get_theme_textdomain($name) {
 	$theme = wp_get_theme($name);
 	$textdomain = $theme->get('TextDomain');
 	if (empty($textdomain)) {
@@ -62,7 +56,7 @@ function pll_get_theme_textdomain($name) {
 	return $textdomain;
 }
 
-function pll_get_theme_fullname($name) {
+function ttfp_get_theme_fullname($name) {
 	$theme = wp_get_theme($name);
 	$fullname = $theme->get('Name');
 	if (empty($fullname)) {
@@ -71,8 +65,8 @@ function pll_get_theme_fullname($name) {
 	return $fullname;
 }
 
-function pll_get_plugin_textdomain($plugin_slug) {
-	$info = pll_get_plugin_info($plugin_slug);
+function ttfp_get_plugin_textdomain($plugin_slug) {
+	$info = ttfp_get_plugin_info($plugin_slug);
 	if (!empty($info) && is_array($info)) {
 		$textdomain = $info['TextDomain'] ?? "";
 		if (!empty($textdomain)) {
@@ -82,8 +76,8 @@ function pll_get_plugin_textdomain($plugin_slug) {
 	return $plugin_slug;
 }
 
-function pll_get_plugin_fullname($plugin_slug) {
-	$info = pll_get_plugin_info($plugin_slug);
+function ttfp_get_plugin_fullname($plugin_slug) {
+	$info = ttfp_get_plugin_info($plugin_slug);
 	if (!empty($info) && is_array($info)) {
 		$fullname = $info['Name'] ?? "";
 		if (!empty($fullname)) {
@@ -93,7 +87,7 @@ function pll_get_plugin_fullname($plugin_slug) {
 	return $plugin_slug;
 }
 
-function pll_get_plugin_info($plugin_slug) {
+function ttfp_get_plugin_info($plugin_slug) {
 	$all = get_plugins();
 	foreach ($all as $key => $item) {
 		$plugin_base_dir = dirname($key);
@@ -105,4 +99,58 @@ function pll_get_plugin_info($plugin_slug) {
 	}
 
 	return [];
+}
+
+/*
+ * Deprecated names (TTfP < 3.5.0).
+ * The "pll_" prefix belongs to Polylang's public API, these aliases are kept for one release only
+ * and are declared only if Polylang does not define a function with the same name.
+ */
+if (!function_exists('pll_get_plugins')) {
+	function pll_get_plugins() {
+		_deprecated_function(__FUNCTION__, '3.5.0', 'ttfp_get_plugins');
+		return ttfp_get_plugins();
+	}
+}
+if (!function_exists('pll_get_themes')) {
+	function pll_get_themes() {
+		_deprecated_function(__FUNCTION__, '3.5.0', 'ttfp_get_themes');
+		return ttfp_get_themes();
+	}
+}
+if (!function_exists('pll_get_domains')) {
+	function pll_get_domains() {
+		_deprecated_function(__FUNCTION__, '3.5.0', 'ttfp_get_domains');
+		return ttfp_get_domains();
+	}
+}
+if (!function_exists('pll_get_theme_textdomain')) {
+	function pll_get_theme_textdomain($name) {
+		_deprecated_function(__FUNCTION__, '3.5.0', 'ttfp_get_theme_textdomain');
+		return ttfp_get_theme_textdomain($name);
+	}
+}
+if (!function_exists('pll_get_theme_fullname')) {
+	function pll_get_theme_fullname($name) {
+		_deprecated_function(__FUNCTION__, '3.5.0', 'ttfp_get_theme_fullname');
+		return ttfp_get_theme_fullname($name);
+	}
+}
+if (!function_exists('pll_get_plugin_textdomain')) {
+	function pll_get_plugin_textdomain($plugin_slug) {
+		_deprecated_function(__FUNCTION__, '3.5.0', 'ttfp_get_plugin_textdomain');
+		return ttfp_get_plugin_textdomain($plugin_slug);
+	}
+}
+if (!function_exists('pll_get_plugin_fullname')) {
+	function pll_get_plugin_fullname($plugin_slug) {
+		_deprecated_function(__FUNCTION__, '3.5.0', 'ttfp_get_plugin_fullname');
+		return ttfp_get_plugin_fullname($plugin_slug);
+	}
+}
+if (!function_exists('pll_get_plugin_info')) {
+	function pll_get_plugin_info($plugin_slug) {
+		_deprecated_function(__FUNCTION__, '3.5.0', 'ttfp_get_plugin_info');
+		return ttfp_get_plugin_info($plugin_slug);
+	}
 }
